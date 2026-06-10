@@ -9,6 +9,11 @@ const jwt = require('jsonwebtoken')
 require('dotenv').config()
 const JWT_SECRETE = process.env.JWT_SECRETE;
 
+const STUDENT_SERVICE_URL = process.env.STUDENT_SERVICE_URL || 'http://localhost:5001';
+const TEACHER_SERVICE_URL = process.env.TEACHER_SERVICE_URL || 'http://localhost:4001';
+const REGISTRATION_SERVICE_URL = process.env.REGISTRATION_SERVICE_URL || 'http://localhost:5002';
+const AUTHENTICATION_SERVICE_URL = process.env.AUTHENTICATION_SERVICE_URL || 'http://localhost:5003';
+
 
 function authToken(req, res, next) {
     console.log(req.headers.authorization)
@@ -37,25 +42,25 @@ function authRole(role) {
 //REDIRECT TO THE STUDENT MICROSERVICE
 app.use('/student', authToken, authRole('student'), (req, res) => {
     console.log("INSIDE API GATEWAY STUDENT ROUTE")
-    proxy.web(req, res, { target: 'http://localhost:5001' });
+    proxy.web(req, res, { target: STUDENT_SERVICE_URL });
 })
 
 //REDIRECT TO THE TEACHER MICROSERVICE
 app.use('/teacher', authToken, authRole('teacher'), (req, res) => {
     console.log("INSIDE API GATEWAY TEACHER ROUTE")
-    proxy.web(req, res, { target: 'http://localhost:4001' });
+    proxy.web(req, res, { target: TEACHER_SERVICE_URL });
 })
 
 //REDIRECT TO THE REGISTRATION MICROSERVICE
 app.use('/registration', (req, res) => {
     console.log("INSIDE API GATEWAY REGISTRATION ROUTE")
-    proxy.web(req, res, { target: 'http://localhost:5002' });
+    proxy.web(req, res, { target: REGISTRATION_SERVICE_URL });
 })
 
 //REDIRECT TO THE AUTHENTICATION MICROSERVICE
 app.use('/authentication', (req, res) => {
     console.log("INSIDE API GATEWAY AUTHENTICATION ROUTE")
-    proxy.web(req, res, { target: 'http://localhost:5003' });
+    proxy.web(req, res, { target: AUTHENTICATION_SERVICE_URL });
 })
 
 app.listen(3000, () => {
