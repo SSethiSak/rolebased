@@ -1,0 +1,13 @@
+node_modules/
+
+# OS files
+.DS_Store
+
+# Environment files
+.env
+
+# Private keys
+*.pem
+
+# Serena tooling
+.serena/
